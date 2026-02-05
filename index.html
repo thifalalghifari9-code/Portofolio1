@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thifal Al-Ghifari - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      scroll-behavior: smooth;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fdba74 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, #f97316, #fb923c);
+      border-radius: 999px;
+      height: 8px;
+      transition: width 1s ease-out;
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #f97316;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .pulse-glow {
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(249, 115, 22, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(249, 115, 22, 0.6); }
+    }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+      opacity: 0;
+    }
+    
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(20px); }
+    }
+    
+    .timeline-line {
+      background: linear-gradient(180deg, #f97316 0%, #1e293b 100%);
+    }
+    
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(249, 115, 22, 0.2);
+    }
+  </style>
+</head>
+<body class="h-full bg-slate-900 text-slate-100 overflow-auto" style="font-family: 'Outfit', sans-serif;">
+  
+  <!-- Header/Navigation -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 glass-card">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="text-xl font-bold">
+        <span id="site-name" class="gradient-text">Thifal Al-Ghifari</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#home" class="nav-link text-slate-300 hover:text-orange-400 transition-colors">Home</a>
+        <a href="#about" class="nav-link text-slate-300 hover:text-orange-400 transition-colors">About</a>
+        <a href="#skills" class="nav-link text-slate-300 hover:text-orange-400 transition-colors">Skills</a>
+        <a href="#portfolio" class="nav-link text-slate-300 hover:text-orange-400 transition-colors">Portfolio</a>
+        <a href="#contact" class="nav-link text-slate-300 hover:text-orange-400 transition-colors">Contact</a>
+      </nav>
+      <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-orange-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+      <nav class="flex flex-col gap-4">
+        <a href="#home" class="text-slate-300 hover:text-orange-400 transition-colors">Home</a>
+        <a href="#about" class="text-slate-300 hover:text-orange-400 transition-colors">About</a>
+        <a href="#skills" class="text-slate-300 hover:text-orange-400 transition-colors">Skills</a>
+        <a href="#portfolio" class="text-slate-300 hover:text-orange-400 transition-colors">Portfolio</a>
+        <a href="#contact" class="text-slate-300 hover:text-orange-400 transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute top-20 left-10 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 right-10 w-96 h-96 bg-orange-600/10 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-400/5 rounded-full blur-3xl"></div>
+    </div>
+    
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <!-- Avatar -->
+      <div class="mb-8 fade-in stagger-1">
+        <div class="w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-orange-400 to-orange-600 p-1 pulse-glow floating">
+          <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-6xl">
+            🎸
+          </div>
+        </div>
+      </div>
+      
+      <p id="tagline" class="text-orange-400 font-medium text-lg mb-4 fade-in stagger-2">Musisi & Atlet</p>
+      <h1 id="hero-title" class="text-5xl md:text-7xl font-bold mb-4 fade-in stagger-2">
+        <span class="gradient-text">Thifal Ghifari</span>
+      </h1>
+      <p id="hero-subtitle" class="text-xl md:text-2xl text-slate-400 mb-4 fade-in stagger-3">
+        Gitaris | Perenang | Kreator
+      </p>
+      <p id="hero-description" class="text-lg text-slate-500 mb-8 fade-in stagger-3">
+        Siswa SMA Negeri 1 Subang kelas 12
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in stagger-4">
+        <a href="#portfolio" class="px-8 py-4 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full font-semibold hover:from-orange-600 hover:to-orange-700 transition-all transform hover:scale-105 shadow-lg shadow-orange-500/30">
+          Lihat Portofolio
+        </a>
+        <a href="#contact" class="px-8 py-4 border-2 border-orange-500 rounded-full font-semibold text-orange-400 hover:bg-orange-500/10 transition-all">
+          Hubungi Saya
+        </a>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2">
+        <div class="w-6 h-10 border-2 border-slate-600 rounded-full flex justify-center pt-2">
+          <div class="w-1.5 h-3 bg-orange-500 rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-orange-400 font-medium">Kenali Saya</span>
+        <h2 class="text-4xl md:text-5xl font-bold mt-2">Tentang <span class="gradient-text">Saya</span></h2>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="relative">
+          <div class="w-full aspect-square rounded-3xl bg-gradient-to-br from-orange-500/20 to-orange-600/10 p-8 glass-card card-hover">
+            <div class="w-full h-full rounded-2xl bg-slate-800 flex items-center justify-center">
+              <div class="text-center">
+                <div class="text-8xl mb-4">🎵</div>
+                <p class="text-slate-400">Passion for Music</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-orange-500 rounded-2xl flex items-center justify-center text-4xl floating">
+            🏊
+          </div>
+        </div>
+        
+        <div class="space-y-6">
+          <p id="about-text" class="text-lg text-slate-300 leading-relaxed">
+            Saya Thifal Ghifari, siswa SMA Negeri 1 Subang yang memiliki passion besar dalam musik, terutama bermain gitar. Selain itu, saya juga aktif dalam olahraga seperti berenang dan futsal.
+          </p>
+          
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-xl font-semibold mb-4 text-orange-400">🎯 Mimpi & Tujuan</h3>
+            <p id="dream-text" class="text-slate-300">Mempunyai band terkenal dan bisa tampil di panggung-panggung besar</p>
+          </div>
+          
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-xl font-semibold mb-4 text-orange-400">📚 Pendidikan</h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                <span class="text-slate-300">SDN Sukamenak Subang</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 bg-orange-400 rounded-full"></div>
+                <span class="text-slate-300">SMPN 1 Subang</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 bg-orange-300 rounded-full"></div>
+                <span class="text-slate-300">SMAN 1 Subang (Kelas 12)</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex flex-wrap gap-4">
+            <div class="glass-card px-4 py-2 rounded-full">
+              <span class="text-orange-400">✓</span> Disiplin Waktu
+            </div>
+            <div class="glass-card px-4 py-2 rounded-full">
+              <span class="text-orange-400">✓</span> Pantang Menyerah
+            </div>
+            <div class="glass-card px-4 py-2 rounded-full">
+              <span class="text-orange-400">✓</span> Kreatif
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 px-6 bg-slate-800/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-orange-400 font-medium">Kemampuan Saya</span>
+        <h2 class="text-4xl md:text-5xl font-bold mt-2">Keahlian <span class="gradient-text">& Skills</span></h2>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- Hard Skills -->
+        <div class="glass-card rounded-3xl p-8 card-hover">
+          <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+            <span class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center text-2xl">💪</span>
+            Hard Skills
+          </h3>
+          
+          <div class="space-y-6">
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">🎸 Bermain Gitar</span>
+                <span class="text-orange-400">90%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                <div class="skill-bar" style="width: 90%"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">🏊 Berenang</span>
+                <span class="text-orange-400">85%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                <div class="skill-bar" style="width: 85%"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">⚽ Futsal</span>
+                <span class="text-orange-400">80%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                <div class="skill-bar" style="width: 80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Soft Skills -->
+        <div class="glass-card rounded-3xl p-8 card-hover">
+          <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+            <span class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center text-2xl">🧠</span>
+            Soft Skills
+          </h3>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-slate-700/50 rounded-2xl p-6 text-center card-hover">
+              <div class="text-4xl mb-3">💬</div>
+              <h4 class="font-semibold">Komunikasi</h4>
+              <p class="text-sm text-slate-400 mt-1">Efektif & Jelas</p>
+            </div>
+            
+            <div class="bg-slate-700/50 rounded-2xl p-6 text-center card-hover">
+              <div class="text-4xl mb-3">🤝</div>
+              <h4 class="font-semibold">Kerja Tim</h4>
+              <p class="text-sm text-slate-400 mt-1">Kolaboratif</p>
+            </div>
+            
+            <div class="bg-slate-700/50 rounded-2xl p-6 text-center card-hover">
+              <div class="text-4xl mb-3">💡</div>
+              <h4 class="font-semibold">Kreativitas</h4>
+              <p class="text-sm text-slate-400 mt-1">Inovatif</p>
+            </div>
+            
+            <div class="bg-slate-700/50 rounded-2xl p-6 text-center card-hover">
+              <div class="text-4xl mb-3">⏰</div>
+              <h4 class="font-semibold">Disiplin</h4>
+              <p class="text-sm text-slate-400 mt-1">Tepat Waktu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-orange-400 font-medium">Karya Saya</span>
+        <h2 class="text-4xl md:text-5xl font-bold mt-2">Portofolio <span class="gradient-text">& Proyek</span></h2>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Project 1 -->
+        <div class="glass-card rounded-3xl overflow-hidden card-hover group">
+          <div class="aspect-video bg-gradient-to-br from-orange-500/30 to-orange-600/20 flex items-center justify-center text-6xl group-hover:scale-110 transition-transform duration-500">
+            🎸
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-orange-400 font-medium uppercase tracking-wider">Musik</span>
+            <h3 class="text-xl font-bold mt-2 mb-3">Mimpi Band Terkenal</h3>
+            <p class="text-slate-400 text-sm">Berlatih dan mengasah kemampuan bermain gitar untuk membentuk band yang sukses dan terkenal.</p>
+            <div class="flex gap-2 mt-4">
+              <span class="px-3 py-1 bg-slate-700 rounded-full text-xs">Gitar</span>
+              <span class="px-3 py-1 bg-slate-700 rounded-full text-xs">Musik</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 2 -->
+        <div class="glass-card rounded-3xl overflow-hidden card-hover group">
+          <div class="aspect-video bg-gradient-to-br from-blue-500/30 to-blue-600/20 flex items-center justify-center text-6xl group-hover:scale-110 transition-transform duration-500">
+            🎤
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-blue-400 font-medium uppercase tracking-wider">Event</span>
+            <h3 class="text-xl font-bold mt-2 mb-3">Band Festival</h3>
+            <p class="text-slate-400 text-sm">Mengikuti berbagai festival band untuk menunjukkan bakat dan mendapatkan pengalaman panggung.</p>
+            <div class="flex gap-2 mt-4">
+              <span class="px-3 py-1 bg-slate-700 rounded-full text-xs">Festival</span>
+              <span class="px-3 py-1 bg-slate-700 rounded-full text-xs">Live</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 3 -->
+        <div class="glass-card rounded-3xl overflow-hidden card-hover group">
+          <div class="aspect-video bg-gradient-to-br from-green-500/30 to-green-600/20 flex items-center justify-center text-6xl group-hover:scale-110 transition-transform duration-500">
+            🎭
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-green-400 font-medium uppercase tracking-wider">Performance</span>
+            <h3 class="text-xl font-bold mt-2 mb-3">Tampil Acara Kota</h3>
+            <p class="text-slate-400 text-sm">Berkesempatan tampil di berbagai acara kota dan membangun pengalaman perform di depan publik.</p>
+            <div class="flex gap-2 mt-4">
+              <span class="px-3 py-1 bg-slate-700 rounded-full text-xs">Perform</span>
+              <span class="px-3 py-1 bg-slate-700 rounded-full text-xs">Publik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-20 px-6 bg-slate-800/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-orange-400 font-medium">Perjalanan Saya</span>
+        <h2 class="text-4xl md:text-5xl font-bold mt-2">Pengalaman <span class="gradient-text">& Prestasi</span></h2>
+      </div>
+      
+      <div class="relative">
+        <!-- Timeline Line -->
+        <div class="absolute left-1/2 top-0 bottom-0 w-0.5 timeline-line hidden md:block"></div>
+        
+        <div class="space-y-12">
+          <!-- Experience 1 -->
+          <div class="flex flex-col md:flex-row gap-8 items-center">
+            <div class="flex-1 text-right hidden md:block">
+              <div class="glass-card rounded-2xl p-6 inline-block card-hover">
+                <span class="text-orange-400 text-sm font-medium">2024</span>
+                <h3 class="text-xl font-bold mt-2">Band Festival</h3>
+                <p class="text-slate-400 mt-2">Mengikuti kompetisi band tingkat regional dan mendapat pengalaman berharga.</p>
+              </div>
+            </div>
+            <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-xl z-10 shrink-0">
+              🎸
+            </div>
+            <div class="flex-1 md:hidden">
+              <div class="glass-card rounded-2xl p-6 card-hover">
+                <span class="text-orange-400 text-sm font-medium">2024</span>
+                <h3 class="text-xl font-bold mt-2">Band Festival</h3>
+                <p class="text-slate-400 mt-2">Mengikuti kompetisi band tingkat regional dan mendapat pengalaman berharga.</p>
+              </div>
+            </div>
+            <div class="flex-1 hidden md:block"></div>
+          </div>
+          
+          <!-- Experience 2 -->
+          <div class="flex flex-col md:flex-row gap-8 items-center">
+            <div class="flex-1 hidden md:block"></div>
+            <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-xl z-10 shrink-0">
+              🎤
+            </div>
+            <div class="flex-1">
+              <div class="glass-card rounded-2xl p-6 card-hover">
+                <span class="text-orange-400 text-sm font-medium">2023</span>
+                <h3 class="text-xl font-bold mt-2">Tampil Acara Kota</h3>
+                <p class="text-slate-400 mt-2">Berkesempatan perform di acara perayaan kota Subang bersama band.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Experience 3 -->
+          <div class="flex flex-col md:flex-row gap-8 items-center">
+            <div class="flex-1 text-right hidden md:block">
+              <div class="glass-card rounded-2xl p-6 inline-block card-hover">
+                <span class="text-orange-400 text-sm font-medium">2022</span>
+                <h3 class="text-xl font-bold mt-2">Mulai Bermain Gitar</h3>
+                <p class="text-slate-400 mt-2">Memulai perjalanan musik dengan belajar gitar secara otodidak.</p>
+              </div>
+            </div>
+            <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-xl z-10 shrink-0">
+              🎵
+            </div>
+            <div class="flex-1 md:hidden">
+              <div class="glass-card rounded-2xl p-6 card-hover">
+                <span class="text-orange-400 text-sm font-medium">2022</span>
+                <h3 class="text-xl font-bold mt-2">Mulai Bermain Gitar</h3>
+                <p class="text-slate-400 mt-2">Memulai perjalanan musik dengan belajar gitar secara otodidak.</p>
+              </div>
+            </div>
+            <div class="flex-1 hidden md:block"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-orange-400 font-medium">Mari Terhubung</span>
+        <h2 class="text-4xl md:text-5xl font-bold mt-2">Hubungi <span class="gradient-text">Saya</span></h2>
+        <p class="text-slate-400 mt-4">Jangan ragu untuk menghubungi saya untuk kolaborasi atau sekedar say hi!</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <!-- Email -->
+        <a href="mailto:thifalalghifari9@gmail.com" class="glass-card rounded-2xl p-6 text-center card-hover group">
+          <div class="w-16 h-16 bg-orange-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-500/30 transition-colors">
+            <span class="text-3xl">📧</span>
+          </div>
+          <h3 class="font-semibold mb-2">Email</h3>
+          <p class="text-slate-400 text-sm break-all">thifalalghifari9@gmail.com</p>
+        </a>
+        
+        <!-- WhatsApp -->
+        <a href="https://wa.me/6281222422673" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 text-center card-hover group">
+          <div class="w-16 h-16 bg-green-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-green-500/30 transition-colors">
+            <span class="text-3xl">📱</span>
+          </div>
+          <h3 class="font-semibold mb-2">WhatsApp</h3>
+          <p class="text-slate-400 text-sm">081222422673</p>
+        </a>
+        
+        <!-- Instagram -->
+        <a href="https://instagram.com/Fall_ghif" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 text-center card-hover group">
+          <div class="w-16 h-16 bg-pink-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-pink-500/30 transition-colors">
+            <span class="text-3xl">📸</span>
+          </div>
+          <h3 class="font-semibold mb-2">Instagram</h3>
+          <p class="text-slate-400 text-sm">@Fall_ghif</p>
+        </a>
+      </div>
+      
+      <!-- Contact Form -->
+      <div class="glass-card rounded-3xl p-8">
+        <form id="contact-form" class="space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label for="name" class="block text-sm font-medium mb-2">Nama</label>
+              <input type="text" id="name" placeholder="Nama lengkap" class="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-colors">
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium mb-2">Email</label>
+              <input type="email" id="email" placeholder="email@example.com" class="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-colors">
+            </div>
+          </div>
+          <div>
+            <label for="subject" class="block text-sm font-medium mb-2">Subjek</label>
+            <input type="text" id="subject" placeholder="Subjek pesan" class="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-colors">
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium mb-2">Pesan</label>
+            <textarea id="message" rows="4" placeholder="Tulis pesan Anda..." class="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-colors resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl font-semibold hover:from-orange-600 hover:to-orange-700 transition-all transform hover:scale-[1.02] shadow-lg shadow-orange-500/30">
+            Kirim Pesan 📨
+          </button>
+        </form>
+        <div id="form-message" class="hidden mt-4 p-4 rounded-xl text-center"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <h3 class="text-2xl font-bold gradient-text">Thifal Al-Ghifari</h3>
+          <p class="text-slate-400 mt-2">Gitaris | Perenang | Kreator</p>
+        </div>
+        
+        <div class="flex gap-4">
+          <a href="mailto:thifalalghifari9@gmail.com" class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center hover:bg-orange-500/20 transition-colors">
+            📧
+          </a>
+          <a href="https://wa.me/6281222422673" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center hover:bg-green-500/20 transition-colors">
+            📱
+          </a>
+          <a href="https://instagram.com/Fall_ghif" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center hover:bg-pink-500/20 transition-colors">
+            📸
+          </a>
+        </div>
+      </div>
+      
+      <div class="text-center mt-8 pt-8 border-t border-slate-800">
+        <p class="text-slate-500">© Thifal-2025 | Made with ❤️ in Subang</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Default Configuration
+    const defaultConfig = {
+      site_name: 'Thifal Al-Ghifari',
+      tagline: 'Musisi & Atlet',
+      hero_title: 'Thifal Ghifari',
+      hero_subtitle: 'Gitaris | Perenang | Kreator',
+      hero_description: 'Siswa SMA Negeri 1 Subang kelas 12',
+      about_text: 'Saya Thifal Ghifari, siswa SMA Negeri 1 Subang yang memiliki passion besar dalam musik, terutama bermain gitar. Selain itu, saya juga aktif dalam olahraga seperti berenang dan futsal.',
+      dream_text: 'Mempunyai band terkenal dan bisa tampil di panggung-panggung besar',
+      primary_color: '#f97316',
+      secondary_color: '#1e293b',
+      text_color: '#f1f5f9',
+      accent_color: '#fb923c',
+      surface_color: '#334155',
+      font_family: 'Outfit',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Form Submission
+    const contactForm = document.getElementById('contact-form');
+    const formMessage = document.getElementById('form-message');
+    
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      
+      if (!name || !email || !message) {
+        formMessage.className = 'mt-4 p-4 rounded-xl text-center bg-red-500/20 text-red-400';
+        formMessage.textContent = 'Mohon lengkapi semua field yang wajib diisi!';
+        formMessage.classList.remove('hidden');
+        return;
+      }
+      
+      // Simulate form submission
+      formMessage.className = 'mt-4 p-4 rounded-xl text-center bg-green-500/20 text-green-400';
+      formMessage.textContent = `Terima kasih ${name}! Pesan Anda telah terkirim. Saya akan segera menghubungi Anda.`;
+      formMessage.classList.remove('hidden');
+      
+      contactForm.reset();
+      
+      setTimeout(() => {
+        formMessage.classList.add('hidden');
+      }, 5000);
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.style.background = 'rgba(15, 23, 42, 0.95)';
+      } else {
+        header.style.background = 'rgba(30, 41, 59, 0.7)';
+      }
+    });
+
+    // Config change handler
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      
+      // Update text content
+      document.getElementById('site-name').textContent = config.site_name || defaultConfig.site_name;
+      document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('hero-title').innerHTML = `<span class="gradient-text">${config.hero_title || defaultConfig.hero_title}</span>`;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('hero-description').textContent = config.hero_description || defaultConfig.hero_description;
+      document.getElementById('about-text').textContent = config.about_text || defaultConfig.about_text;
+      document.getElementById('dream-text').textContent = config.dream_text || defaultConfig.dream_text;
+      
+      // Update colors
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      
+      document.body.style.backgroundColor = secondaryColor;
+      document.body.style.color = textColor;
+      
+      // Update gradient text
+      document.querySelectorAll('.gradient-text').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${accentColor} 50%, ${surfaceColor} 100%)`;
+        el.style.webkitBackgroundClip = 'text';
+        el.style.webkitTextFillColor = 'transparent';
+        el.style.backgroundClip = 'text';
+      });
+      
+      // Update font
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontFamily = `${fontFamily}, Outfit, sans-serif`;
+      document.body.style.fontSize = `${fontSize}px`;
+    }
+
+    // Map to capabilities
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    // Map to edit panel values
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['site_name', config.site_name || defaultConfig.site_name],
+        ['tagline', config.tagline || defaultConfig.tagline],
+        ['hero_title', config.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['hero_description', config.hero_description || defaultConfig.hero_description],
+        ['about_text', config.about_text || defaultConfig.about_text],
+        ['dream_text', config.dream_text || defaultConfig.dream_text]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+</body>
+</html>
